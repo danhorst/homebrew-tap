@@ -4,8 +4,8 @@
 class SecondOpinion < Formula
   desc "Adversarial second opinion on a document or diff from another model"
   homepage "https://github.com/danhorst/second-opinion"
-  url "https://github.com/danhorst/second-opinion/archive/refs/tags/v0.4.0.tar.gz"
-  sha256 "55dbbb2136d82df69f27bcdf248369fd834da71252f544623c87a8ead4aafa87"
+  url "https://github.com/danhorst/second-opinion/archive/refs/tags/v0.4.1.tar.gz"
+  sha256 "28236e9e1257f777b6c788d04946c1ec6d6c427f15b42ccb2a824526cd26709f"
   license "MIT-0"
 
   depends_on "go" => :build
