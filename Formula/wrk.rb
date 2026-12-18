@@ -9,21 +9,20 @@ class Wrk < Formula
   license "MIT"
 
   depends_on "fzf"
-  depends_on "jq"
-  depends_on "ruby" if version >= "2.6.0"
+  depends_on "go" => :build if version >= "2.6.0"
+  depends_on "jq" if version < "2.6.0"
   depends_on "tmux"
   depends_on "tree"
 
   def install
     if version >= "2.6.0"
-      ruby = Formula["ruby"].opt_bin/"ruby"
-      inreplace "wrk", 'WRK_RUBY="ruby"', "WRK_RUBY=\"#{ruby}\""
-      inreplace "libexec/wrk_skill.rb", "SKILL_ROOT = nil", "SKILL_ROOT = \"#{opt_libexec}/skills\""
-      libexec.install "libexec/wrk_workspaces.rb", "libexec/wrk_beads.rb", "libexec/wrk_skill.rb"
+      ldflags = %W[-X main.version=#{version} -X main.skillRoot=#{opt_libexec}/skills]
+      system "go", "build", *std_go_args(ldflags: ldflags), "./cmd/wrk"
       doc.install "docs/beads.md"
       (libexec/"skills").install "skills/wrk-workspaces"
+    else
+      bin.install "wrk"
     end
-    bin.install "wrk"
   end
 
   test do
