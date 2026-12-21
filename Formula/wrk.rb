@@ -4,8 +4,8 @@
 class Wrk < Formula
   desc "Jump to a git project and create or attach a tmux session"
   homepage "https://github.com/danhorst/wrk"
-  url "https://github.com/danhorst/wrk/archive/refs/tags/v2.6.0.tar.gz"
-  sha256 "85f5a9b9755b0e025ad413ab95955ff258f660c97023b867baf8242ee6dcef9b"
+  url "https://github.com/danhorst/wrk/archive/refs/tags/v2.7.0.tar.gz"
+  sha256 "9747368f11ceda9421557004150b1aa9bcd495defb8271450937e9f677cccd5e"
   license "MIT"
 
   depends_on "fzf"
